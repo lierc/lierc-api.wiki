@@ -36,7 +36,7 @@ Destroy a configured connection.
 ###`GET /:id/events/:nick`
 Get an stream of Server-Sent-Events for a specific connection. `:nick` should be what the client currently understand's its nickname to be. If this nickname is incorrect, a `NICK` event will be sent.
 
-###`POST /:id/raw`
+###`POST /:id`
 Send a line to the IRC server.
 
 ###`GET /:id/:channel/:slice`
