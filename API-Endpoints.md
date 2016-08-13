@@ -1,0 +1,43 @@
+## Authentication
+###`POST /auth`
+
+```
+email=example@example.com&password=mypassword
+```
+
+Successful auth will return a `200`. A bad login will return `401`.
+
+###`POST /register`
+```
+email=example@example.com&password=mypassword
+```
+
+Successful registration will return a `200`. A bad registration will return a `401`.
+
+## Authenticated endpoints
+###`GET /`
+
+Returns a list of configured connections
+```
+[
+  {
+    "Config": { ... },
+    "id": "YA2cgcQemvN201SrBngYV"
+  }
+]
+```
+
+###`GET /:id`
+Get information about a configured connection.
+
+###`DELETE /:id`
+Destroy a configured connection.
+
+###`GET /:id/events/:nick`
+Get an stream of Server-Sent-Events for a specific connection. `:nick` should be what the client currently understand's its nickname to be. If this nickname is incorrect, a `NICK` event will be sent.
+
+###`POST /:id/raw`
+Send a line to the IRC server.
+
+###`GET /:id/:channel/:slice`
+Fetch a slice of log lines for a channel. Slice should be of the format `<beginning>:<end>`. Where `<beginning>` and `<end>` are offsets into the log. E.g. `1:30` would retrieve the first 30 log lines.
