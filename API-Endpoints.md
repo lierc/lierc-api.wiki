@@ -15,6 +15,12 @@ email=example@example.com&password=mypassword
 Successful registration will return a `200`. A bad registration will return a `401`.
 
 ## Authenticated endpoints
+
+All of these endpoints require a valid cookie, which can be acquired from the above two endpoints.
+
+###`GET /auth`
+Returns the current logged in user.
+
 ###`GET /`
 
 Returns a list of configured connections
