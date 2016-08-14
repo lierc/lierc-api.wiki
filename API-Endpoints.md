@@ -65,6 +65,23 @@ Response
 }
 ```
 
+###`GET /events`
+Get an stream of Server-Sent-Events for all connections. The `Id` field identifies the connection.
+
+```json
+{
+  "Message": {
+    "Command":"PING",
+    "Time":1471197094,
+    "Id":"d051f1e998831cb9be37f344a4dddf0d",
+    "Raw":"PING blolol.irc",
+    "Params":["blolol.irc"],
+    "Prefix":{"User":"","Server":"","Name":""}
+  },
+  "Id":"YA2cgcQemvN201SrBngYV"
+}
+```
+
 ###`GET /:id`
 Get information about a configured connection. Note that the `Channel` list and `Nick` _may differ from the values in Config_. This is because a user may have manually joined a channel, or had their nick changed, which would not update their saved configuration.
 
@@ -97,9 +114,6 @@ Get information about a configured connection. Note that the `Channel` list and 
 
 ###`DELETE /:id`
 Destroy a configured connection.
-
-###`GET /events`
-Get an stream of Server-Sent-Events for all connections.
 
 ###`POST /:id`
 Send a line to the IRC server.
