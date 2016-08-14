@@ -21,7 +21,7 @@ All of these endpoints require a valid cookie, which can be acquired from the ab
 ###`GET /auth`
 Returns the current logged in user.
 
-###`GET /`
+###`GET /connection`
 
 Returns a list of configured connections
 ```json
@@ -41,7 +41,7 @@ Returns a list of configured connections
 ]
 ```
 
-###`POST /`
+###`POST /connection`
 Create a new connection.
 
 Send raw `application/json` in body:
@@ -82,7 +82,7 @@ Get an stream of Server-Sent-Events for all connections. The `Id` field identifi
 }
 ```
 
-###`GET /:id`
+###`GET /connection/:id`
 Get information about a configured connection. Note that the `Channel` list and `Nick` _may differ from the values in Config_. This is because a user may have manually joined a channel, or had their nick changed, which would not update their saved configuration.
 
 ```json
@@ -112,11 +112,11 @@ Get information about a configured connection. Note that the `Channel` list and 
 }
 ```
 
-###`DELETE /:id`
+###`DELETE /connection/:id`
 Destroy a configured connection.
 
-###`POST /:id`
+###`POST /connection/:id`
 Send a line to the IRC server.
 
-###`GET /:id/:channel/:slice`
+###`GET /connection/:id/:channel/:slice`
 Fetch a slice of log lines for a channel. Slice should be of the format `<beginning>:<end>`. Where `<beginning>` and `<end>` are offsets into the log. E.g. `1:30` would retrieve the first 30 log lines.
