@@ -24,10 +24,18 @@ Returns the current logged in user.
 ###`GET /`
 
 Returns a list of configured connections
-```
+```json
 [
   {
-    "Config": { ... },
+    "Config": {
+      "Host": "irc.freenode.com",
+      "Port": 6667,
+      "Ssl": false,
+      "Nick": "leego",
+      "User":"leego",
+      "Pass":"",
+      "Channels":["#test1234"]
+    },
     "id": "YA2cgcQemvN201SrBngYV"
   }
 ]
@@ -35,6 +43,33 @@ Returns a list of configured connections
 
 ###`GET /:id`
 Get information about a configured connection.
+
+```json
+{
+  "Channels": {
+    "#go-nuts":{
+      "Topic":{
+        "Topic":"A nice topic string",
+        "User":"danderson!~dave@atlas.natulte.net",
+        "Time":1455065505
+      },
+      "Nicks": {
+        "nickname": true
+      }
+    }
+  },
+  "Config": {
+    "Host": "irc.freenode.com",
+    "Port": 6667,
+    "Ssl": false,
+    "Nick": "leego",
+    "User":"leego",
+    "Pass":"",
+    "Channels":["#test1234"]
+  },
+  "Nick":"leego"
+}
+```
 
 ###`DELETE /:id`
 Destroy a configured connection.
