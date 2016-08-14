@@ -66,7 +66,7 @@ Response
 ```
 
 ###`GET /:id`
-Get information about a configured connection.
+Get information about a configured connection. Note that the `Channel` list and `Nick` _may differ from the values in Config_. This is because a user may have manually joined a channel, or had their nick changed, which would not update their saved configuration.
 
 ```json
 {
