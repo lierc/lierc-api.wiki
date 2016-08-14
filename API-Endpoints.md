@@ -116,7 +116,7 @@ Get information about a configured connection. Note that the `Channel` list and 
 Destroy a configured connection.
 
 ###`POST /connection/:id`
-Send a line to the IRC server.
+Send a line to the IRC server. `Content-Type` of `application/irc` if you want to be funny.
 
 ###`GET /connection/:id/:channel/:slice`
 Fetch a slice of log lines for a channel. Slice should be of the format `<beginning>:<end>`. Where `<beginning>` and `<end>` are offsets into the log. E.g. `1:30` would retrieve the first 30 log lines.
