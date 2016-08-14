@@ -41,6 +41,22 @@ Returns a list of configured connections
 ]
 ```
 
+###`POST /`
+Create a new connection.
+
+POST body:
+```json
+{
+  "Host": "irc.freenode.com",
+  "Port": 6667,
+  "Ssl": false,
+  "Nick": "leego",
+  "User":"leego",
+  "Pass":"",
+  "Channels":["#test1234"]
+}
+```
+
 ###`GET /:id`
 Get information about a configured connection.
 
