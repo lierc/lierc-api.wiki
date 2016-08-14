@@ -5,14 +5,14 @@
 email=example@example.com&pass=mypassword
 ```
 
-Successful auth will return a `200`. A bad login will return `401`.
+Successful auth will return a `200`. A bad login will return `401` with a reason in the `error` field.
 
 ###`POST /register`
 ```
 email=example@example.com&pass=mypassword
 ```
 
-Successful registration will return a `200`. A bad registration will return a `401`.
+Successful registration will return a `200`. A bad registration will return a `401` with a reason in the `error` field.
 
 ## Authenticated endpoints
 
