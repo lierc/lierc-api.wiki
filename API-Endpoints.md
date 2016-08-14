@@ -44,7 +44,7 @@ Returns a list of configured connections
 ###`POST /`
 Create a new connection.
 
-POST body:
+POST raw `application/json` in body:
 ```json
 {
   "Host": "irc.freenode.com",
