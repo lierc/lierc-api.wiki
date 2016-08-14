@@ -57,6 +57,14 @@ POST body:
 }
 ```
 
+Response
+```json
+{
+  "status": "ok",
+  "id": "bdPHQIMVAydoKraFMXT6h"
+}
+```
+
 ###`GET /:id`
 Get information about a configured connection.
 
