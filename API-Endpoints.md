@@ -2,14 +2,14 @@
 ###`POST /auth`
 
 ```
-email=example@example.com&password=mypassword
+email=example@example.com&pass=mypassword
 ```
 
 Successful auth will return a `200`. A bad login will return `401`.
 
 ###`POST /register`
 ```
-email=example@example.com&password=mypassword
+email=example@example.com&pass=mypassword
 ```
 
 Successful registration will return a `200`. A bad registration will return a `401`.
