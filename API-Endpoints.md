@@ -99,7 +99,7 @@ Get information about a configured connection.
 Destroy a configured connection.
 
 ###`GET /:id/events/:nick`
-Get an stream of Server-Sent-Events for a specific connection. `:nick` should be what the client currently understand's its nickname to be. If this nickname is incorrect, a `NICK` event will be sent.
+Get an stream of Server-Sent-Events for a specific connection. `:nick` should be what the client currently understands its nickname to be. If this nickname is incorrect, a `NICK` event will be sent immediately.
 
 ###`POST /:id`
 Send a line to the IRC server.
