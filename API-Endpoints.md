@@ -98,8 +98,8 @@ Get information about a configured connection. Note that the `Channel` list and 
 ###`DELETE /:id`
 Destroy a configured connection.
 
-###`GET /:id/events/:nick`
-Get an stream of Server-Sent-Events for a specific connection. `:nick` should be what the client currently understands its nickname to be. If this nickname is incorrect, a `NICK` event will be sent immediately.
+###`GET /:id/events`
+Get an stream of Server-Sent-Events for a specific connection. The first reply will be a `001`, followed by possible multiple `JOIN` messages.
 
 ###`POST /:id`
 Send a line to the IRC server.
