@@ -66,19 +66,19 @@ Response
 ```
 
 ###`GET /events`
-Get an stream of Server-Sent-Events for all connections. The `Id` field identifies the connection.
+Get an stream of Server-Sent-Events for all connections.
 
 ```json
 {
   "Message": {
     "Command":"PING",
     "Time":1471197094,
-    "Id":"d051f1e998831cb9be37f344a4dddf0d",
     "Raw":"PING blolol.irc",
     "Params":["blolol.irc"],
     "Prefix":{"User":"","Server":"","Name":""}
   },
-  "Id":"YA2cgcQemvN201SrBngYV"
+  "MessageId": 5321,
+  "ConnectionID": "YA2cgcQemvN201SrBngYV"
 }
 ```
 
@@ -118,5 +118,8 @@ Destroy a configured connection.
 ###`POST /connection/:id`
 Send a line to the IRC server. `Content-Type` of `application/irc` if you want to be funny.
 
-###`GET /connection/:id/:channel/:slice`
-Fetch a slice of log lines for a channel. Slice should be of the format `<beginning>:<end>`. Where `<beginning>` and `<end>` are offsets into the log. E.g. `1:30` would retrieve the first 30 log lines.
+###`GET /connection/:id/:channel/events/:message`
+Fetch an array of logged events, starting at message ID `:message`. 100 messages will be returned, in the same format as listed above for the `/events` stream.
+
+###`GET /connection/:id/:channel/events/`
+The same as the above, but returns the 100 newest events. A good place to start for an empty backlog.
