@@ -118,8 +118,8 @@ Destroy a configured connection.
 ###`POST /connection/:id`
 Send a line to the IRC server. `Content-Type` of `application/irc` if you want to be funny.
 
-###`GET /connection/:id/:channel/events/:message`
+###`GET /connection/:id/channel/:channel/events/:message`
 Fetch an array of logged events, starting at message ID `:message`. 100 messages will be returned, in the same format as listed above for the `/events` stream.
 
-###`GET /connection/:id/:channel/events`
+###`GET /connection/:id/:channel/channel/events`
 The same as the above, but returns the 100 newest events. A good place to start for an empty backlog.
