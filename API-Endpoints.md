@@ -14,6 +14,10 @@ email=example@example.com&pass=mypassword
 
 Successful registration will return a `200`. A bad registration will return a `401` with a reason in the `error` field.
 
+###`POST /logout`
+
+Logs a session out.
+
 ## Authenticated endpoints
 
 All of these endpoints require a valid cookie, which can be acquired from the above two endpoints.
@@ -108,7 +112,8 @@ Get information about a configured connection. Note that the `Channel` list and 
     "Pass":"",
     "Channels":["#test1234"]
   },
-  "Nick":"leego"
+  "Nick":"leego",
+  "Id": "YA2cgcQemvN201SrBngYV"
 }
 ```
 
