@@ -128,3 +128,12 @@ Fetch an array of logged events, starting at message ID `:message`. 100 messages
 
 ###`GET /connection/:id/:channel/channel/events`
 The same as the above, but returns the 100 newest events. A good place to start for an empty backlog.
+
+###`GET /preference`
+A list of preferences for the current user
+
+###`GET /preference/:preference`
+Get value for a specific preference
+
+###`POST /preference/:preference`
+Store `POST` body as value for `:preference`.
