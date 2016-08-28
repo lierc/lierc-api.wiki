@@ -137,3 +137,7 @@ Get value for a specific preference
 
 ###`POST /preference/:preference`
 Store `POST` body as value for `:preference`.
+
+###`GET /unread`
+
+###`GET /privates`
